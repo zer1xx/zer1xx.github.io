@@ -44,7 +44,7 @@
             {
                 "@type": "WebApplication",
                 "name": "BPM Reverb & Delay Calculator",
-                "alternateName": "Калькулятор реверберации, дилея и компрессира по BPM",
+                "alternateName": "Калькулятор реверберации, дилея и компрессора по BPM",
                 "applicationCategory": "MultimediaApplication",
                 "operatingSystem": "Web",
                 "inLanguage": ["ru", "en"],
@@ -71,7 +71,154 @@
                         "name": "Как рассчитываются Decay Time и Total Extent?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "Total Extent соответствует музыкальной доле (1/1, 1/2, 1/4, 1/8), чтобы реверберация очищалась к следующему такту или удару. Decay Time равен (Total Extent − Pre-Delay) / 1000 в секундах — это значение выставляется в параметр Decay / RT60 плагина.
+                            "text": "Total Extent соответствует музыкальной доле (1/1, 1/2, 1/4, 1/8), чтобы реверберация очищалась к следующему такту или удару. Decay Time равен (Total Extent − Pre-Delay) / 1000 в секундах — это значение выставляется в параметре Decay или RT60 плагина."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Зачем нужен режим Golden Ratio 1.618?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Коэффициент золотого сечения 1.618 делит Pre-Delay на 1.618 для плотного сцепления с сигналом и умножает Total Extent и Delay на 1.618. Непериодичные интервалы снижают стоячие резонансы и частотную маскировку с ритм-секцией."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Как использовать Delay (ms / Hz) и Compressor Attack / Release по BPM?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Таблица Delay рассчитывает прямые (Straight), пунктирные (Dotted × 1.5) и триольные (Triplet × 2/3) задержки, а также частоту в герцах (Hz = 1000 / ms) для синхронизации LFO. Раздел Compressor подбирает музыкальные значения Attack и Release в ритме композиции."
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+</head>
+<body>
+
+<!-- Легкий фоновый градиент без нагрузки на видеокарту -->
+<div class="ambient-bg" aria-hidden="true"></div>
+
+<main class="container">
+    <header>
+        <h1>BPM <strong>Reverb &amp; Delay</strong></h1>
+    </header>
+
+    <!-- 1. ВВОД BPM И УПРАВЛЕНИЕ -->
+    <div class="glass-card gaze-target" id="card-1">
+        <div class="bpm-controls">
+            <div class="bpm-stepper-container">
+                <button type="button" class="stepper-btn gaze-target" id="decBtn" aria-label="Уменьшить BPM">
+                    <svg width="18" height="2" viewBox="0 0 18 2" fill="none" aria-hidden="true"><path d="M1 1H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </button>
+                
+                <div class="bpm-input-wrapper" id="bpmWrapper">
+                    <input type="number" id="bpmInput" class="bpm-input" value="120" step="1" min="20" max="300" inputmode="numeric" aria-label="Значение BPM">
+                </div>
+                
+                <button type="button" class="stepper-btn gaze-target" id="incBtn" aria-label="Увеличить BPM">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 1V17M1 9H17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </button>
+            </div>
+            
+            <input type="range" id="bpmSlider" class="bpm-slider gaze-target" min="20" max="300" value="120" step="1" aria-label="Ползунок BPM">
+
+            <div class="tap-tempo-row">
+                <button type="button" id="tapTempoBtn" class="tap-tempo-btn gaze-target" title="Настучать темп мышкой или клавишей Space" aria-label="Tap Tempo — настучать темп мышкой или клавишей Space">
+                    <span class="tap-dot" aria-hidden="true"></span>
+                    <span class="tap-label">Tap Tempo</span>
+                    <kbd class="tap-kbd" aria-hidden="true">Space</kbd>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. ТАБЛИЦА РЕВЕРБЕРАЦИИ -->
+    <div class="section-header">
+        <h2 class="section-title">Reverb</h2>
+        <button type="button" id="goldenRatioBtn" class="golden-ratio-btn gaze-target" title="Apply Golden Ratio (1.618)" aria-pressed="false">
+            Golden Ratio
+        </button>
+    </div>
+    
+    <div class="glass-card table-container gaze-target" id="card-2">
+        <table>
+            <thead>
+                <tr>
+                    <th>Environment</th>
+                    <th>Pre-Delay</th>
+                    <th>Decay Time</th>
+                    <th>Total Extent</th>
+                </tr>
+            </thead>
+            <tbody id="reverbTableBody"></tbody>
+        </table>
+    </div>
+
+    <!-- 3. ТАБЛИЦА ДИЛЕЯ -->
+    <div class="section-header">
+        <h2 class="section-title">Delay</h2>
+    </div>
+    <div class="glass-card table-container gaze-target" id="card-3">
+        <table>
+            <thead>
+                <tr>
+                    <th>Division</th>
+                    <th>Straight</th>
+                    <th>Dotted</th>
+                    <th>Triplet</th>
+                </tr>
+            </thead>
+            <tbody id="delayTableBody"></tbody>
+        </table>
+    </div>
+
+    <!-- 4. ТАБЛИЦА КОМПРЕССОРА -->
+    <div class="section-header">
+        <h2 class="section-title">Compressor</h2>
+    </div>
+    <div class="glass-card table-container gaze-target" id="card-compressor">
+        <table>
+            <thead>
+                <tr>
+                    <th>Mode / Preset</th>
+                    <th>Attack Time</th>
+                    <th>Release Time</th>
+                    <th>Focus</th>
+                </tr>
+            </thead>
+            <tbody id="compressorTableBody"></tbody>
+        </table>
+    </div>
+
+    <!-- 5. СПРАВКА / FAQ В КОМПАКТНОЙ КНОПКЕ ДЛЯ СТУДИЙНОЙ РАБОТЫ И SEO -->
+    <section class="faq-section" aria-label="Справка и FAQ">
+        <details class="faq-details" id="faqDetails">
+            <summary class="faq-toggle-btn gaze-target" aria-controls="card-faq">
+                <span class="faq-toggle-badge" aria-hidden="true">?</span>
+                <span>FAQ / Справка по расчётам</span>
+                <svg class="faq-chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                    <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </summary>
+
+            <article class="glass-card faq-card gaze-target" id="card-faq">
+                <p class="faq-intro">
+                    <strong>BPM Reverb &amp; Delay Calculator</strong> — студийный калькулятор для точной синхронизации реверберации, дилея и компрессии с темпом трека. Базовый расчёт строится от длительности четвертной ноты: <code class="faq-formula">1 beat = 60 000 / BPM (ms)</code>.
+                </p>
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <h3>Pre-Delay (предзадержка реверберации)</h3>
+                        <p>
+                            <strong>Pre-Delay</strong> задаёт паузу в миллисекундах между сухим сигналом и началом реверберационного хвоста. Значения, кратные сетке темпа (<code class="faq-formula">1/16</code> – <code class="faq-formula">1/256</code> ноты), сохраняют атаку вокала, снейра и лидов чёткой и не размазывают транзиенты.
+                        </p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Decay Time и Total Extent</h3>
+                        <p>
+                            <strong>Total Extent</strong> равен длительности доли (<code class="faq-formula">1/1</code>, <code class="faq-formula">1/2</code>, <code class="faq-formula">1/4</code>, <code class="faq-formula">1/8</code>), чтобы пространство успевало затухнуть к следующей фразе. <strong>Decay Time</strong> вычисляется как <code class="faq-formula">(Total Extent − Pre-Delay) / 1000</code> (сек.) и выставляется в параметр Decay / RT60 плагина.
                         </p>
                     </div>
                     <div class="faq-item">
@@ -83,7 +230,7 @@
                     <div class="faq-item">
                         <h3>Delay (ms / Hz) и Compressor Attack / Release</h3>
                         <p>
-                            Таблица <strong>Delay</strong> считает прямые (Straight), пунктирные (Dotted × 1.5) и триольные (Triplet × 2/3) задержки, а также частоту <code class="faq-formula">Hz = 1000 / ms</code> для LFO. Раздел <strong>Compressor</strong> подбирает музыкальные <strong>Attack</strong> и <strong>Release</strong> в ритме композиции.
+                            Таблица <strong>Delay</strong> считает прямые (<strong>Straight</strong>), пунктирные (<strong>Dotted × 1.5</strong>) и триольные (<strong>Triplet × 2/3</strong>) задержки, а также частоту <code class="faq-formula">Hz = 1000 / ms</code> для LFO. Раздел <strong>Compressor</strong> подбирает музыкальные <strong>Attack</strong> и <strong>Release</strong> в ритме композиции.
                         </p>
                     </div>
                 </div>

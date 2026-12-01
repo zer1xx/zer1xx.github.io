@@ -33,7 +33,7 @@
 /* Утилиты для задержки анимации */
 .delay-1 { animation-delay: 0.05s; }
 .delay-2 { animation-delay: 0.12s; }
-.delay-3 { animatiom-delay: 0.2s; }
+.delay-3 { animation-delay: 0.2s; }
 
 /* 3. Тактильный всплеск (Ripple) при клике на кнопки */
 @keyframes rippleAnim {

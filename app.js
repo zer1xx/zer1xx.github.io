@@ -453,7 +453,7 @@ if (decBtn) {
 if (incBtn) {
     incBtn.addEventListener('click', () => {
         resetTapTempo();
-        applyBpm(clampBpm(Math.round(currentBpm) + 1), { syncInput: true, syncSlider: true });
+        applyBpm(clampBpm(Math.round(currentBpm) + 1), { syncSlider: true, syncInput: true });
     });
 }
 
