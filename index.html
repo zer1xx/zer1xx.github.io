@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#08080d">
+
+    <title>BPM Reverb &amp; Delay Calculator — Калькулятор реверберации и дилея</title>
+    <meta name="description" content="BPM Reverb & Delay Calculator with Tap Tempo, Golden Ratio (1.618) and Compressor Attack/Release times. Бесплатный студийный калькулятор Pre-Delay, Decay Time, Delay (ms/Hz) и компрессора по BPM.">
+    <meta name="keywords" content="BPM Reverb Delay Calculator, Pre-Delay Calculator, Decay Time, Delay Time ms Hz, Golden Ratio 1.618 reverb, Tap Tempo, Compressor Attack Release BPM, калькулятор реверберации, расчет дилея по BPM">
+    <meta name="robots" content="index, follow">
+
+    <!-- Favicon (SVG волна и метроном) -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <!-- Open Graph (EN / RU) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BPM Reverb & Delay Studio">
+    <meta property="og:title" content="BPM Reverb & Delay Calculator — Studio Pre-Delay, Decay & Compressor">
+    <meta property="og:description" content="Calculate Reverb Pre-Delay & Decay Time, Straight/Dotted/Triplet Delay (ms & Hz), Compressor timing and Golden Ratio (1.618) by BPM with Tap Tempo. Студийный калькулятор реверберации, дилея и компрессора по BPM.">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:locale:alternate" content="en_US">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="BPM Reverb & Delay Calculator — Pre-Delay, Decay & Tap Tempo">
+    <meta name="twitter:description" content="Instant studio BPM calculator for Reverb Pre-Delay, Decay Time, Delay (ms/Hz), Compressor Attack/Release and Golden Ratio 1.618. Калькулятор реверба и дилея по BPM.">
+    
+    <!-- Подключение шрифтов -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Подключение стилей и анимаций -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="animations.css">
+
+    <!-- Структурированные данные для поисковых систем -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebApplication",
+                "name": "BPM Reverb & Delay Calculator",
+                "alternateName": "Калькулятор реверберации, дилея и компрессира по BPM",
+                "applicationCategory": "MultimediaApplication",
+                "operatingSystem": "Web",
+                "inLanguage": ["ru", "en"],
+                "description": "Studio BPM Reverb & Delay Calculator with Tap Tempo, Golden Ratio 1.618, Delay ms/Hz table and Compressor Attack/Release timing.",
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD"
+                }
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {
+                        "@type": "Question",
+                        "name": "Что такое Pre-Delay и как его настроить по BPM?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Pre-Delay — это задержка в миллисекундах между сухим сигналом и началом реверберационного хвоста. Значения, кратные длительностям нот (1/16 – 1/256), сохраняют атаку вокала, ударных и лидов читаемой, не размазывая транзиенты в миксе."
+                        }
+                    },
+                    {
+                        "@type": "Question",
+                        "name": "Как рассчитываются Decay Time и Total Extent?",
+                        "acceptedAnswer": {
+                            "@type": "Answer",
+                            "text": "Total Extent соответствует музыкальной доле (1/1, 1/2, 1/4, 1/8), чтобы реверберация очищалась к следующему такту или удару. Decay Time равен (Total Extent − Pre-Delay) / 1000 в секундах — это значение выставляется в параметр Decay / RT60 плагина.
+                        </p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Режим Golden Ratio (1.618)</h3>
+                        <p>
+                            Коэффициент золотого сечения <code class="faq-formula">φ = 1.618</code> выводит время из жёсткой сетки: <strong>Pre-Delay</strong> делится на <code class="faq-formula">1.618</code>, а <strong>Total Extent</strong> и <strong>Delay</strong> умножаются на <code class="faq-formula">1.618</code>. Непериодичные хвосты убирают металлический призвук и маскировку с ударными и басом.
+                        </p>
+                    </div>
+                    <div class="faq-item">
+                        <h3>Delay (ms / Hz) и Compressor Attack / Release</h3>
+                        <p>
+                            Таблица <strong>Delay</strong> считает прямые (Straight), пунктирные (Dotted × 1.5) и триольные (Triplet × 2/3) задержки, а также частоту <code class="faq-formula">Hz = 1000 / ms</code> для LFO. Раздел <strong>Compressor</strong> подбирает музыкальные <strong>Attack</strong> и <strong>Release</strong> в ритме композиции.
+                        </p>
+                    </div>
+                </div>
+            </article>
+        </details>
+    </section>
+
+    <!-- 6. КОММЕРЧЕСКИЙ ФУТЕР И СЛОТ РСЯ -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <span class="footer-brand">BPM Reverb &amp; Delay Studio</span>
+            <span class="footer-divider" aria-hidden="true">•</span>
+            <a href="https://kwork.ru/script-programming/55663547/napishu-telegram-bota-ili-parser-na-python-pod-klyuch?ref=25625216" target="_blank" rel="noopener noreferrer" class="footer-link">
+                Разработка веб-приложений и ботов на заказ
+            </a>
+        </div>
+    </footer>
+
+    <!-- Зарезервированный слот РСЯ (Yandex RTB): скрыт, пока пуст, и не ломает верстку при подключении -->
+    <aside class="rsya-slot" aria-label="Реклама">
+        <div id="yandex_rtb_slot" class="rsya-container"></div>
+    </aside>
+</main>
+
+<script src="app.js"></script>
+
+</body>
+</html>

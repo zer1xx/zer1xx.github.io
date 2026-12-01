@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#18182a"/>
+      <stop offset="100%" stop-color="#08080d"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="12" y1="14" x2="52" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00D4FF"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Dark glass squircle -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#bgGrad)" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2"/>
+
+  <!-- Reverb / soundwave side arcs -->
+  <path d="M13 24C9.5 28.5 9.5 35.5 13 40" stroke="#00D4FF" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+  <path d="M51 24C54.5 28.5 54.5 35.5 51 40" stroke="#A78BFA" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+
+  <!-- Stylized metronome frame -->
+  <path d="M21 49L30.5 17.5C31 15.8 33 15.8 33.5 17.5L43 49H21Z" stroke="url(#accentGrad)" stroke-width="3.2" stroke-linejoin="round"/>
+
+  <!-- Metronome pendulum arm & beat pulse -->
+  <path d="M32 45L43 18" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="43.5" cy="17.5" r="4" fill="#00D4FF"/>
+</svg>

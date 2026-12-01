@@ -1,0 +1,105 @@
+/* =========================================
+   visionOS Animations & Micro-interactions
+   ========================================= */
+
+/* 1. Появление главного заголовка с эффектом глубины */
+@keyframes floatUp {
+    from { 
+        opacity: 0; 
+        transform: translateY(16px) scale(0.98); 
+        filter: blur(4px);
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0) scale(1); 
+        filter: blur(0);
+    }
+}
+
+/* 2. Каскадное появление стеклянных панелей (Stagger effect) */
+@keyframes floatUpStagger {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+        filter: blur(2px);
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0) scale(1); 
+        filter: blur(0);
+    }
+}
+
+/* Утилиты для задержки анимации */
+.delay-1 { animation-delay: 0.05s; }
+.delay-2 { animation-delay: 0.12s; }
+.delay-3 { animatiom-delay: 0.2s; }
+
+/* 3. Тактильный всплеск (Ripple) при клике на кнопки */
+@keyframes rippleAnim {
+    from {
+        transform: scale(0);
+        opacity: 0.75;
+    }
+    to { 
+        transform: scale(2.2); 
+        opacity: 0; 
+    }
+}
+
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 70%);
+    transform: scale(0);
+    animation: rippleAnim 0.48s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* 4. Микро-анимация "Хлопок" (Pop) для иконки копирования */
+@keyframes popCopy {
+    0% { transform: scale(0.85); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.copy-pill.copied {
+    background: var(--lavender); 
+    color: #fff; 
+    border-color: var(--lavender);
+    box-shadow: 0 0 10px rgba(167, 139, 250, 0.4);
+    animation: popCopy 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* 5. Импульс ритма для кнопки Tap Tempo */
+@keyframes tapBeatPulse {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(0, 212, 255, 0.45), var(--glass-inner-glow);
+    }
+    50% {
+        transform: scale(1.02);
+        box-shadow: 0 0 22px rgba(0, 212, 255, 0.38), var(--glass-inner-glow);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 14px rgba(0, 212, 255, 0.18), var(--glass-inner-glow);
+    }
+}
+
+.tap-tempo-btn.is-tapping {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.24), rgba(167, 139, 250, 0.22));
+    border-color: rgba(0, 212, 255, 0.65);
+    color: #FFFFFF;
+    animation: tapBeatPulse 0.22s var(--spring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ripple,
+    .copy-pill.copied,
+    .tap-tempo-btn.is-tapping,
+    .faq-card {
+        animation: none;
+    }
+}
